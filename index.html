@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -209,6 +209,37 @@ tbody td.d{color:var(--muted)}
 .temp-table-row:last-child{border-bottom:none}
 .temp-table-cell{text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500}
 
+/* Landing and comparison controls */
+:root{--muted:#a6a69e;--muted2:#b8b8ae}
+body.has-compare{padding-bottom:140px}
+.hero{min-height:0;padding:5rem 2rem 3rem}
+.hero-bg,.hero-grid{display:none}
+.hero-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.5rem,6vw,5rem);line-height:1.15;letter-spacing:-.05em}
+.hero-meta{margin-top:1.5rem;gap:3rem}.hero-stat-n{font-size:2.5rem}
+.home-section{width:100%;max-width:1100px;text-align:left;margin:3rem auto 0;padding-top:2rem;border-top:1px solid var(--line2)}
+.home-search-section{max-width:800px;margin-top:2rem;border:0;padding:0}
+.home-search-section>label{display:block;margin-bottom:.6rem;font-size:18px}
+.home-search,select{background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:6px;padding:12px;font:inherit;max-width:100%}
+.home-search{width:100%}.home-caption,.comparison-note{color:var(--muted2);font-size:15px;line-height:1.6;margin:8px 0}
+.home-section-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.home-section h2{font-size:26px}
+.home-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.home-row strong{display:block;font-size:20px}.home-row small{display:block;color:var(--muted2);font-size:15px;margin-top:5px;overflow-wrap:anywhere}
+.home-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.home-actions .brand-btn{font-family:inherit;font-size:15px;letter-spacing:0;min-height:44px}
+.home-score{font:600 22px 'JetBrains Mono',monospace;color:var(--cyan);text-align:right}
+.home-rank-bar{height:5px;background:var(--bg3);margin-top:12px;border-radius:3px;overflow:hidden}.home-rank-bar span{display:block;height:100%;background:var(--cyan);animation:barReveal .4s ease;transform-origin:left}
+@keyframes barReveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.landing-tiles{width:100%;max-width:1100px;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;margin-top:2rem}.landing-tile{color:var(--text);min-height:60px;padding:1rem}.landing-tile-name{font:600 18px 'Space Grotesk',sans-serif}.landing-tile:hover{transform:translateY(-2px);box-shadow:none}
+.landing-podium-label{font-size:24px;color:var(--text);letter-spacing:0;margin-top:3rem}.landing-podium-sub{font:16px 'Space Grotesk',sans-serif;opacity:1}.lp-meta{font-size:14px}.lp-name,.lp2 .lp-name,.lp3 .lp-name{font-size:18px}
+.ranking-note{font-size:15px;color:var(--muted2);max-width:700px;line-height:1.8;margin:1.5rem auto;text-align:left}.ranking-note summary{cursor:pointer;text-align:center}
+.base-control{padding:18px;background:var(--bg1);border:1px solid var(--line2);border-radius:8px;margin-bottom:20px}.base-control label{display:block;margin-bottom:10px}.base-control select{width:100%}.base-control p{font-size:15px;color:var(--muted2);margin-top:8px}
+.compare-model{background:var(--bg1);border:1px solid var(--line2);color:var(--text);padding:12px;text-align:left;border-radius:6px;cursor:pointer;max-width:100%}.compare-model.selected{border-color:var(--cyan);background:rgba(200,169,110,.1)}.compare-model strong{font-size:16px}.compare-model small{display:block;color:var(--muted2);font-size:13px;margin-top:5px;white-space:normal}.base-row{background:rgba(200,169,110,.1)}.best-label{display:inline-block;color:var(--cyan);font-size:12px;margin-left:8px}.comparison-note{font-family:'Space Grotesk',sans-serif;white-space:normal;min-width:160px}
+.compare-tray{position:fixed;bottom:0;left:0;right:0;z-index:220;background:var(--bg2);border-top:1px solid var(--cyan);padding:14px 24px;display:flex;align-items:center;gap:16px}.compare-tray{flex-wrap:wrap}.tray-actions{flex-basis:100%;display:flex;justify-content:flex-end;gap:10px}.compare-tray[hidden]{display:none}.tray-items{display:flex;gap:8px;flex:1;overflow-x:auto}.tray-item{background:var(--bg1);border:1px solid var(--line2);border-radius:5px;padding:10px;color:var(--text);white-space:nowrap;cursor:pointer}
+.compare-message:empty{display:none}.compare-message{position:fixed;bottom:155px;left:50%;transform:translateX(-50%);z-index:230;background:var(--bg2);border:1px solid var(--cyan);padding:14px;max-width:90vw;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.tile-grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.brand-bar{position:relative;top:auto}
+@media(max-width:700px){.hero{padding:3rem 1rem}main{padding:2rem 1rem}.landing-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.home-row{grid-template-columns:1fr}.home-score{text-align:left}.landing-podium{width:100%;padding:0;gap:6px}.lp-col{flex:1;min-width:0}.lp-name{overflow-wrap:anywhere}nav{padding:0 1rem}.nav-brand{display:none}.brand-bar{padding:1rem}.search-box{margin-left:0;flex-wrap:wrap}.filter-group:not(:first-child){border-left:0;padding-left:0}#tbl .sticky-col{position:static}#tbl .sticky-col-1{position:sticky;left:0;min-width:150px}.compare-tray{padding:10px;gap:8px;flex-wrap:wrap}.tray-items{min-width:60%}.compare-tray .brand-btn{font-size:13px}.compare-picker-series-row{grid-template-columns:80px 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.landing-podium.podium-pre{opacity:1}}
 </style>
 </head>
 <body>
@@ -216,21 +247,30 @@ tbody td.d{color:var(--muted)}
 <div class="hero" id="hero-view">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
-  <h1 class="hero-title">
-    <span>LAPTOP</span>
-    <span>BENCHMARK</span>
-    <small style="font-family: 'Space Grotesk', sans-serif;">Real data, no filler benchmark database</small>
-  </h1>
+  <h1 class="hero-title">Laptop Benchmark</h1>
   <div class="hero-meta">
     <div class="hero-stat"><div class="hero-stat-n" id="s-n">—</div><div class="hero-stat-l" style="font-family: 'Space Grotesk', sans-serif;">Laptops</div></div>
     <div class="hero-stat"><div class="hero-stat-n" id="s-b">5</div><div class="hero-stat-l" style="font-family: 'Space Grotesk', sans-serif;">Brands</div></div>
     </div>
   
+  <section class="home-section home-search-section" aria-label="ค้นหาโน้ตบุ๊ก">
+    <label for="home-search">ค้นหาโน้ตบุ๊ก</label>
+    <input id="home-search" class="home-search" type="search" placeholder="ชื่อรุ่น, CPU หรือ GPU" oninput="renderHomeSearch()">
+    <div id="home-results" aria-live="polite"></div>
+  </section>
   <div class="landing-tiles" id="landing-tiles"></div>
   <div class="landing-podium-label">Overall Ranking</div>
   <div class="landing-podium-sub">คำนวณจาก Weighted Score ทุกหมวดรวมกัน</div>
   <div class="landing-podium" id="landing-podium"></div>
-
+  <details class="ranking-note"><summary>วิธีคำนวณอันดับรวม</summary>GPU 30% · CPU 25% · Battery 20% · Thermal 15% · PCMark 10% โดยปรับน้ำหนักตามหมวดที่มีข้อมูล ผลทดสอบไม่ครบอาจทำให้อันดับเปรียบเทียบกันได้ไม่เต็มที่</details>
+  <section class="home-section" aria-labelledby="home-ranking-title">
+    <div class="home-section-head"><h2 id="home-ranking-title">อันดับตามหมวด</h2>
+      <label>ผลทดสอบ <select id="home-metric" onchange="renderHomeRanking()"><option value="timeSpy">GPU · Time Spy</option><option value="cbR23M">CPU · Cinebench R23 Multi</option><option value="battery">Battery · ชั่วโมง</option><option value="pcmark">PCMark 10</option></select></label>
+    </div>
+    <p class="home-caption">5 อันดับจากข้อมูลทั้งหมด · คะแนนหรือชั่วโมงมากกว่าดีกว่า</p>
+    <div id="home-ranking"></div>
+    <button class="brand-btn" onclick="goTo({timeSpy:'gpu',cbR23M:'cpu',battery:'battery',pcmark:'pcmark'}[document.getElementById('home-metric').value])">ดูผลทดสอบทั้งหมด →</button>
+  </section>
   
 </div>
 
@@ -268,12 +308,12 @@ tbody td.d{color:var(--muted)}
     </div>
     <div class="filter-group">
       <span class="brand-label">Series ·</span>
-      <select id="series-filter" onchange="setSeries(this.value)" style="background:var(--bg2);color:var(--text);border:1px solid var(--line2);padding:5px;font-family:'JetBrains Mono',monospace;font-size:14px;border-radius:3px;cursor:pointer;outline:none">
+      <select id="series-filter" aria-label="ซีรีส์" onchange="setSeries(this.value)" style="background:var(--bg2);color:var(--text);border:1px solid var(--line2);padding:5px;font-family:'JetBrains Mono',monospace;font-size:14px;border-radius:3px;cursor:pointer;outline:none">
         <option value="ALL">All Series</option>
       </select>
     </div>
     <div class="search-box">
-      <input type="text" id="global-search" oninput="setSearch(this.value)" placeholder="Search model, spec..." class="search-input">
+      <input type="text" id="global-search" aria-label="ค้นหารุ่นหรือสเปก" oninput="setSearch(this.value)" placeholder="Search model, spec..." class="search-input">
       <button class="brand-btn" onclick="clearFilters()" style="font-size:12px;">Clear Filters</button>
     </div>
   </div>
@@ -348,9 +388,6 @@ tbody td.d{color:var(--muted)}
   <div id="sf-score-label" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">หมวดคะแนน</div>
   <div id="sf-score-chips" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem"></div>
 
-  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">หมวดคะแนน</div>
-  <div style="display:flex;gap:.5rem;flex-wrap:wrap" id="sf-score-chips">
-  </div>
   <div id="sf-tgp-wrap" style="margin-bottom:1.2rem">
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem">TGP (วัตต์)</div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
@@ -361,6 +398,7 @@ tbody td.d{color:var(--muted)}
     </div>
   </div>
 
+  <div class="base-control"><label for="sf-base">เทียบกับ (Base = 100%)</label><select id="sf-base" onchange="sfBaseKey=this.value===''?null:getKey(D[Number(this.value)]);renderSpecFilter()"></select><p id="sf-base-status" role="status"></p></div>
   <div id="sf-result-count" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:.8rem"></div>
   <div class="tbl-wrap" id="sf-table-wrap" style="display:none">
     <table><thead><tr id="sf-thead"></tr></thead><tbody id="sf-tbody"></tbody></table>
@@ -372,10 +410,15 @@ tbody td.d{color:var(--muted)}
   <div class="section-header">
     <span class="section-icon">🆚</span>
     <h2 class="section-name">Direct Comparison</h2>
-    <span class="section-sub">Select up to 6 laptops to compare side by side · <span id="compare-count">0 selected</span> · <span class="breadcrumb-home" onclick="clearCompareSelection()" style="text-decoration:underline">Clear selection</span></span>
+    <span class="section-sub">Select up to 6 laptops to compare side by side · <span id="compare-count">0 selected</span></span>
   </div>
   <div id="compare-brand-chips" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;align-items:center"></div>
   <div id="compare-picker" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem"></div>
+</div>
+<div class="section" id="compare-results">
+  <div class="section-header"><h2 class="section-name">ผลเปรียบเทียบ</h2><p class="section-sub">คะแนนจริงของรุ่นที่เลือก · Best คือค่าที่ดีที่สุดในแต่ละแถว</p></div>
+  <button class="brand-btn" onclick="goTo('compare')" style="margin-bottom:1rem">← กลับไปเลือกรุ่น</button>
+  <p id="compare-empty" class="home-caption">ยังไม่ได้เลือกรุ่น กรุณากลับไปเลือกรุ่นเพื่อเปรียบเทียบ</p>
   <div id="compare-result" class="tbl-wrap" style="display:none">
     <table id="compare-table">
       <thead id="compare-thead"></thead>
@@ -416,6 +459,8 @@ tbody td.d{color:var(--muted)}
   </table></div>
 </div>
 </main>
+<aside id="compare-tray" class="compare-tray" aria-label="รายการเปรียบเทียบ" hidden></aside>
+<p id="compare-message" class="compare-message" role="status"></p>
 
 <footer style="border-top:1px solid var(--line);padding:1.5rem 2rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.1em">
   LAPTOP BENCHMARK · Data from Google Sheets CSV · 2024–2026 · All values are exact — blanks/dashes preserved
@@ -1328,7 +1373,7 @@ const D=[
     "brand": "Acer",
     "series": "Predator",
     "model": "Helios Neo 16S AI",
-    "spec": "Core Ultra 9 275HX + RTX 5070 Ti 140W",
+    "spec": "Core Ultra 9 275HX + RTX 5070 Ti 115W",
     "year": 2026,
     "timeSpy": 15567.0,
     "tsGfx": 15830.0,
@@ -2790,7 +2835,7 @@ const getData=()=>{
     const matchYear = activeYear==='ALL' || l.year?.toString()===activeYear;
     const matchSeries = activeSeries==='ALL' || l.series===activeSeries;
     const matchSearch = activeSearch==='' ||
-      [l.model, l.spec, l.brand, l.series].some(field =>
+      [l.model, l.spec, l.brand, l.series, l.model+' '+l.spec].some(field =>
         field?.toLowerCase().includes(activeSearch.toLowerCase())
       );
     return matchBrand && matchYear && matchSeries && matchSearch;
@@ -2802,6 +2847,21 @@ const getF=k=>getData().filter(l=>l[k]!=null).sort((a,b)=>b[k]-a[k]);
 const COMPARE_MAX=6;
 let compareSet=new Set();
 let cmpBrandFilter='ALL';
+
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function relativeScore(value,base){return Number.isFinite(value)&&Number.isFinite(base)&&base>0?value/base*100:null;}
+function baseOptions(laptops,key){
+  return '<option value="">เลือกตัวฐาน</option>'+laptops.map(l=>`<option value="${D.indexOf(l)}" ${getKey(l)===key?'selected':''}>${escapeHTML(l.model+' · '+l.spec)}</option>`).join('');
+}
+function renderCompareTray(){
+  const tray=document.getElementById('compare-tray');
+  tray.hidden=compareSet.size===0;
+  document.body.classList.toggle('has-compare',compareSet.size>0);
+  tray.innerHTML=`<strong>${compareSet.size}/6</strong><div class="tray-items">`+[...compareSet].map(key=>{
+    const i=D.findIndex(l=>getKey(l)===key),l=D[i];
+    return `<button class="tray-item" title="${escapeHTML(l.spec)}" aria-label="${escapeHTML('นำ '+l.model+' '+l.spec+' ออกจาก Compare')}" onclick="toggleCompare(getKey(D[${i}]))">${escapeHTML(l.model)} ×</button>`;
+  }).join('')+`</div><div class="tray-actions"><button class="brand-btn" onclick="clearCompareSelection()">ล้างรายการ</button><button class="brand-btn active" onclick="goTo('compare-results')">ดูผลเปรียบเทียบ →</button></div>`;
+}
 
 function renderComparePicker(){
   const d=cmpBrandFilter==='ALL'?D:D.filter(l=>l.brand===cmpBrandFilter);
@@ -2829,8 +2889,7 @@ function renderComparePicker(){
       html+=groups[brand][series].map(l=>{
         const key=getKey(l);
         const sel=compareSet.has(key);
-        const c=bc(l.brand);
-        return `<button onclick="toggleCompare('${key.replace(/'/g, "\\'")}')" style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 14px;border-radius:3px;cursor:pointer;transition:all .15s;border:1px solid ${sel?c:'var(--line2)'};background:${sel?c+'22':'transparent'};color:${sel?c:'var(--muted2)'};font-weight:${sel?'600':'400'};margin:2px">${l.model}</button>`;
+        return `<button class="compare-model ${sel?'selected':''}" aria-pressed="${sel}" onclick="toggleCompare(getKey(D[${D.indexOf(l)}]))"><strong>${escapeHTML(l.model)}</strong><small>${escapeHTML(l.spec)}</small></button>`;
       }).join('');
 
       html+=`</div></div>`;
@@ -2840,6 +2899,9 @@ function renderComparePicker(){
 
   container.innerHTML=html||'<div class="no-data">No laptops match filters</div>';
   document.getElementById('compare-count').textContent=compareSet.size+' / 6 selected';
+  renderCompareTray();
+  renderHomeSearch();
+  renderHomeRanking();
 }
 
 function renderCompareBrandChips(){
@@ -2860,13 +2922,16 @@ function setCmpBrand(b){
 }
 function clearCompareSelection(){
   compareSet=new Set();
+  document.getElementById('compare-message').textContent='';
   renderComparePicker();
   renderCompareTable();
 }
 
 function toggleCompare(key){
+  if(!D.some(l=>getKey(l)===key))return;
+  document.getElementById('compare-message').textContent='';
   if(compareSet.has(key)){compareSet.delete(key);}
-  else{if(compareSet.size>=COMPARE_MAX)return;compareSet.add(key);}
+  else{if(compareSet.size>=COMPARE_MAX){document.getElementById('compare-message').textContent='เลือกได้สูงสุด 6 รุ่น กรุณานำรุ่นเดิมออกก่อน';return;}compareSet.add(key);}
   renderComparePicker();
   renderCompareTable();
 }
@@ -2874,6 +2939,7 @@ function toggleCompare(key){
 function renderCompareTable(){
   const result=document.getElementById('compare-result');
   if(!result)return;
+  document.getElementById('compare-empty').hidden=compareSet.size>0;
   if(compareSet.size===0){result.style.display='none';return;}
   result.style.display='';
   const sel=[...compareSet].map(k=>D.find(l=>getKey(l)===k)).filter(Boolean);
@@ -2920,50 +2986,11 @@ function renderCompareTable(){
 
   document.getElementById('compare-tbody').innerHTML=rows.map(row=>{
     const vals=sel.map(l=>row.fn(l));
-    // Parse numeric values
-    const nums=vals.map(v=>typeof v==='number'?v:(typeof v==='string'?parseFloat(v.replace(/[^0-9.]/g,'')):NaN));
-    const validNums=nums.filter(n=>!isNaN(n));
-
-    // Find best value index
-    let bestIdx=-1;
-    if(row.dir && validNums.length>1){
-      const bv=row.dir==='high'?Math.max(...validNums):Math.min(...validNums);
-      bestIdx=nums.findIndex(n=>n===bv);
-    }
-
-    // Build cells
-    const cells=vals.map((v,i)=>{
-      const isBest=i===bestIdx;
-      const disp=fmtV(v,row);
-      const myNum=nums[i];
-
-      // Percentage difference vs best (only if numeric row, >1 valid value, this cell has a value)
-      let pctBadge='';
-      if(row.dir && validNums.length>1 && !isNaN(myNum) && bestIdx!==-1 && i!==bestIdx){
-        const bestNum=nums[bestIdx];
-        if(bestNum!==0){
-          // For 'high': how far below best? For 'low': how far above best (worse)?
-          let diff;
-          if(row.dir==='high'){
-            diff=((myNum-bestNum)/bestNum)*100; // negative = worse
-          } else {
-            diff=((bestNum-myNum)/bestNum)*100; // negative = worse (myNum > bestNum means hotter)
-          }
-          const absDiff=Math.abs(diff).toFixed(1);
-          if(diff<0){
-            // worse than best
-            pctBadge=`<div style="margin-top:5px;font-size:14px;font-weight:600;color:#ff4560">▼ ${absDiff}%</div>`;
-          } else {
-            // equal or better (shouldn't happen for non-best but guard)
-            pctBadge=`<div style="margin-top:5px;font-size:14px;font-weight:600;color:#39ff84">▲ ${absDiff}%</div>`;
-          }
-        }
-      } else if(row.dir && validNums.length>1 && !isNaN(myNum) && i===bestIdx){
-        // Best cell — show crown indicator only if more than one valid
-        pctBadge=`<div style="margin-top:5px;font-size:13px;color:#39ff84;font-weight:600">▲ Best ✦</div>`;
-      }
-
-      return `<td style="padding:10px 16px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:16px;color:${isBest?'var(--cyan)':'var(--text)'};background:${isBest?'rgba(0,212,255,0.07)':'transparent'};font-weight:${isBest?'700':'400'};vertical-align:top">${disp}${pctBadge}</td>`;
+    const validNums=vals.filter(Number.isFinite);
+    const bestValue=row.dir&&validNums.length? (row.dir==='high'?Math.max(...validNums):Math.min(...validNums)):null;
+    const cells=vals.map(v=>{
+      const isBest=row.dir&&Number.isFinite(v)&&v===bestValue&&validNums.length>1;
+      return `<td style="padding:10px 16px;text-align:center;font-size:18px;vertical-align:top">${fmtV(v,row)}${isBest?'<span class="best-label">Best</span>':''}</td>`;
     }).join('');
 
     return `<tr style="border-bottom:1px solid var(--line)">
@@ -3163,9 +3190,11 @@ function tclr(v){if(v==null)return'';return v<60?'color:#00d4ff':v<85?'color:#ff
 
 function renderTable(){
   const data=[...getData()].sort((a,b)=>{
-    const va=a[sKey]??-Infinity,vb=b[sKey]??-Infinity;
+    const va=a[sKey],vb=b[sKey];
+    if(va==null)return vb==null?0:1;
+    if(vb==null)return -1;
     if(typeof va==='string')return sDir*va.localeCompare(vb);
-    return sDir*(vb-va);
+    return sDir*(va-vb);
   });
   const c=br=>`color:${bc(br)};border-color:${bc(br)}44`;
   document.getElementById('tbl-body').innerHTML=data.map(l=>`<tr>
@@ -3219,22 +3248,14 @@ function renderAll(){
   renderThermals();
   renderPCMark();
   renderTable();
-  compareSet=new Set();
   renderCompareBrandChips();
   renderComparePicker();
   renderCompareTable();
-  if(typeof currentView!=='undefined' && typeof FILTER_VIEWS!=='undefined' && FILTER_VIEWS.includes(currentView)){
-    const activeSection=document.getElementById(currentView);
-    if(activeSection){
-      activeSection.classList.remove('view-anim');
-      void activeSection.offsetWidth;
-      activeSection.classList.add('view-anim');
-    }
-  }
+
 }
 
-const ALL_VIEWS=['gpu','cpu','battery','thermals','pcmark','spec-filter','compare','tbl'];
-const FILTER_VIEWS=['gpu','cpu','thermals','battery','pcmark'];
+const ALL_VIEWS=['gpu','cpu','battery','thermals','pcmark','spec-filter','compare','compare-results','tbl'];
+const FILTER_VIEWS=['gpu','cpu','thermals','battery','pcmark','tbl'];
 let currentView='home';
 initSeriesFilter();
 renderAll();
@@ -3244,7 +3265,7 @@ function navigateTo(id){
   location.hash = id ? '#/'+id : '#/';
 }
 
-const VIEW_LABELS={gpu:'3DMark',cpu:'Cinebench',battery:'Battery Test',thermals:'Thermal',pcmark:'PCMark 10','spec-filter':'Spec Filter',compare:'Direct Comparison',tbl:'Full Data'};
+const VIEW_LABELS={gpu:'3DMark',cpu:'Cinebench',battery:'Battery Test',thermals:'Thermal',pcmark:'PCMark 10','spec-filter':'Spec Filter',compare:'Direct Comparison','compare-results':'ผลเปรียบเทียบ',tbl:'Full Data'};
 
 function showView(id){
   currentView = id && ALL_VIEWS.includes(id) ? id : 'home';
@@ -3272,14 +3293,14 @@ function showView(id){
     });
     if(crumbEl){
       const label = VIEW_LABELS[currentView] || currentView;
-      crumbEl.innerHTML = `<span class="breadcrumb-home" onclick="navigateTo('')">หน้าแรก</span><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${label}</span>`;
+      crumbEl.innerHTML = `<a class="breadcrumb-home" href="#/">หน้าแรก</a><span class="breadcrumb-sep">/</span><span class="breadcrumb-current">${label}</span>`;
     }
   }
 
   document.querySelectorAll('.nav-link').forEach(btn=>{
     const m = btn.getAttribute('onclick') || '';
     const match = m.match(/goTo\('([^']+)'\)/);
-    btn.classList.toggle('active', !!match && match[1] === currentView);
+    btn.classList.toggle('active', !!match && (match[1] === currentView || (match[1] === 'compare' && currentView === 'compare-results')));
   });
 
   const animTarget = currentView === 'home' ? heroEl : mainEl;
@@ -3342,26 +3363,28 @@ setTimeout(applyDragScrolls,200);
 
 // ── SPEC FILTER v5 ───────────────────────────────────────────
 const GPU_SPECS = {
-  'RTX 5090':{cuda:'9728',vram:'24GB GDDR7'},
+  'RTX 5090':{cuda:'10496',vram:'24GB GDDR7'},
   'RTX 5080':{cuda:'7680',vram:'16GB GDDR7'},
   'RTX 5070 Ti':{cuda:'5888',vram:'12GB GDDR7'},
-  'RTX 5070':{cuda:'4608',vram:'8GB GDDR7'},
-  'RTX 5060':{cuda:'3072',vram:'8GB GDDR7'},
+  'RTX 5070':{cuda:'4608',vram:'8GB / 12GB GDDR7 (ไม่ระบุรุ่นย่อย)'},
+  'RTX 5060':{cuda:'3328',vram:'8GB GDDR7'},
   'RTX 5050':{cuda:'2560',vram:'8GB GDDR7'},
   'RTX 4090':{cuda:'9728',vram:'16GB GDDR6'},
   'RTX 4080':{cuda:'7424',vram:'12GB GDDR6'},
   'RTX 4070':{cuda:'4608',vram:'8GB GDDR6'},
   'RTX 4060':{cuda:'3072',vram:'8GB GDDR6'},
-  'RX 8060S':{cuda:'16 CU',vram:'Unified'},
+  'RTX 4050':{cuda:'2560',vram:'6GB GDDR6'},
+  'Radeon 8060S':{cu:'40',vram:'Shared system memory'},
 };
 const CPU_SPECS = {
   'Core Ultra 9 275HX':{cores:'24C',threads:'24T'},
-  'Core Ultra 9 290HX':{cores:'24C',threads:'24T'},
-  'Core Ultra 9 386H':{cores:'18C',threads:'22T'},
-  'Core Ultra 7 265H':{cores:'16C',threads:'22T'},
-  'Core Ultra 5 245H':{cores:'14C',threads:'18T'},
+  'Core Ultra 9 290HX Plus':{cores:'24C',threads:'24T'},
+  'Core Ultra 9 386H':{cores:'16C',threads:'16T'},
+  'Core Ultra 7 265H':{cores:'16C',threads:'16T'},
+  'Core Ultra 9 285H':{cores:'16C',threads:'16T'},
   'Ryzen AI Max+ 395':{cores:'16C',threads:'32T'},
-  'Ryzen 9955HX':{cores:'16C',threads:'32T'},
+  'Ryzen 9 9955HX':{cores:'16C',threads:'32T'},
+  'Ryzen 9 9955HX3D':{cores:'16C',threads:'32T'},
   'Ryzen 7 250':{cores:'8C',threads:'16T'},
   'Ryzen 5 240':{cores:'6C',threads:'12T'},
   'i9-14900HX':{cores:'24C',threads:'32T'},
@@ -3384,15 +3407,16 @@ const VENDOR_COLORS={'NVIDIA':'#76b900','AMD':'#ed1c24','Intel':'#0068b5'};
 const SF_SCORE_LABELS={'timeSpy':'Time Spy','tsExtreme':'TS Extreme','fsExt':'Fire Strike Ext','fsUltra':'Fire Strike Ultra','steelNomad':'Steel Nomad','cbR23M':'CB R23 Multi','cbR23S':'CB R23 Single','cbR24M':'CB R24 Multi','cbR24S':'CB R24 Single'};
 
 let sfTab='gpu', sfVendor=null, sfSelectedModels=new Set(), sfTgpVal='all', sfScoreKey='timeSpy';
+let sfBaseKey=null;
 
 function sfExtractGpu(spec){
   if(!spec) return null;
   const m=spec.match(/(?:RTX\s*\d{4}(?:\s*Ti)?(?:\s*Super)?|RX\s*\d{4}S?|Radeon\s*\w+)/i);
-  return m?m[0].replace(/\s+/g,' ').trim():null;
+  return m?m[0].replace(/\s+/g,' ').trim().replace(/^RX 8060S$/i,'Radeon 8060S'):null;
 }
 function sfExtractCpu(spec){
   if(!spec) return null;
-  const m=spec.match(/(?:Core Ultra \d+(?:\s+\w+)?|Ryzen\s+(?:AI Max\+?\s+\d+|\d+\s*\w+)|i[3579]-\d{4,5}\w*)/i);
+  const m=spec.match(/(?:Core(?: Ultra)? \d+\s+\d+\w*(?: Plus)?|Ryzen\s+(?:AI Max\+?\s+\d+|AI\s+\d+\s+(?:HX\s+)?\d+\w*|\d+\s*\w+)|i[3579]-\d{4,5}\w*)/i);
   return m?m[0].trim():null;
 }
 function sfExtractTgp(spec){
@@ -3504,6 +3528,10 @@ function renderSpecFilter(){
     const tgpMatch=sfTab==='cpu'||sfTgpMatch(tgp);
     return vendorMatch&&modelMatch&&tgpMatch&&l[scoreKey]!=null;
   }).sort((a,b)=>b[scoreKey]-a[scoreKey]);
+  document.getElementById('sf-base').innerHTML=baseOptions(filtered,sfBaseKey);
+  const base=filtered.find(l=>getKey(l)===sfBaseKey);
+  const baseScore=base?base[scoreKey]:null;
+  document.getElementById('sf-base-status').textContent=!base?'เลือก Base จากผลลัพธ์เพื่อคำนวณเปอร์เซ็นต์':relativeScore(baseScore,baseScore)==null?'Base ไม่มีคะแนนที่ใช้คำนวณได้':'100% = คะแนนเท่ากับฐาน · เปรียบเทียบผลของแต่ละเครื่องและ TGP';
   const cnt=document.getElementById('sf-result-count');
   const wrap=document.getElementById('sf-table-wrap');
   const empty=document.getElementById('sf-empty');
@@ -3517,7 +3545,7 @@ function renderSpecFilter(){
   cnt.textContent=`แสดง ${filtered.length} รุ่น · ${modelList} · ${LABELS[scoreKey]||scoreKey}`;
   const maxScore=filtered[0][scoreKey];
   const isGpu=sfTab==='gpu';
-  document.getElementById('sf-thead').innerHTML=`<th>รุ่น</th><th>${isGpu?'GPU':'CPU'}</th><th style="min-width:200px">${LABELS[scoreKey]||scoreKey}</th>${isGpu?'<th style="text-align:center">TGP</th>':''}<th style="text-align:right">% ความต่าง</th>`;
+  document.getElementById('sf-thead').innerHTML=`<th>รุ่น</th><th>${isGpu?'GPU':'CPU'}</th><th style="min-width:200px">${LABELS[scoreKey]||scoreKey}</th>${isGpu?'<th style="text-align:center">TGP</th>':''}<th style="text-align:right">% เทียบ Base</th>`;
   document.getElementById('sf-tbody').innerHTML=filtered.map((l,i)=>{
     const gpuName=sfExtractGpu(l.spec)||'';
     const cpuName=sfExtractCpu(l.spec)||'';
@@ -3526,16 +3554,27 @@ function renderSpecFilter(){
     const vc=VENDOR_COLORS[vendor]||'#888';
     const tgp=sfExtractTgp(l.spec);
     const score=l[scoreKey];
-    const pct=(score/maxScore)*100;
-    const diff=i===0?'100%':`-${(100-pct).toFixed(1)}%`;
-    const diffColor=i===0?'var(--cyan)':'var(--red)';
+    const pct=maxScore>0?(score/maxScore)*100:0;
+    const relative=relativeScore(score,baseScore);
+    const isBase=getKey(l)===sfBaseKey;
+    const diff=relative==null?'—':isBase?'Base · 100%':relative===100?'100% · เท่ากับฐาน':(relative>100?'▲ ':'▼ ')+relative.toFixed(1)+'%';
+    const diffColor=isBase?'var(--cyan)':relative==null||relative===100?'var(--text)':relative>100?'#39ff84':'#ff6b7f';
     const topBadge=i===0?`<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;background:rgba(200,169,110,.12);color:var(--cyan);margin-left:5px;font-family:'JetBrains Mono',monospace">top</span>`:'';
     let detail='';
-    if(isGpu){const gk=Object.keys(GPU_SPECS).find(k=>gpuName.includes(k));if(gk)detail=`<div style="font-size:11px;color:var(--muted);margin-top:2px">CUDA: ${GPU_SPECS[gk].cuda} · VRAM: ${GPU_SPECS[gk].vram}</div>`;}
-    else{const ck=Object.keys(CPU_SPECS).find(k=>l.spec&&l.spec.includes(k));if(ck)detail=`<div style="font-size:11px;color:var(--muted);margin-top:2px">${CPU_SPECS[ck].cores} · ${CPU_SPECS[ck].threads}</div>`;}
+    if(isGpu){
+      const info=GPU_SPECS[gpuName];
+      if(info){
+        const capacity=l.spec.match(/RTX\s*5070\s+(8|12)\s*GB/i);
+        const memory=capacity?capacity[1]+'GB GDDR7':info.vram;
+        detail=`<div style="font-size:13px;color:var(--muted);margin-top:2px">${info.cu?'CU: '+info.cu:'CUDA: '+info.cuda} · ${info.cu?'Memory':'VRAM'}: ${memory}</div>`;
+      }
+    } else {
+      const info=CPU_SPECS[cpuName];
+      if(info)detail=`<div style="font-size:13px;color:var(--muted);margin-top:2px">${info.cores} · ${info.threads}</div>`;
+    }
     const badge=`<span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 8px;border-radius:3px;border:1px solid ${vc}44;color:${vc};background:${vc}11">${specName||'—'}</span>`;
     const tgpCell=isGpu?`<td style="text-align:center;color:var(--muted2);font-family:'JetBrains Mono',monospace;font-size:13px">${tgp!=null?tgp+'W':'—'}</td>`:'';
-    return `<tr><td><div style="font-weight:600;font-size:14px">${l.model}${topBadge}</div><div style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">${l.brand} · ${l.year||''}</div>${detail}</td><td>${badge}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;min-width:80px"><div style="height:100%;width:${pct.toFixed(1)}%;background:${vc};border-radius:2px"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;min-width:52px;text-align:right">${fmt(score)}</span></div></td>${tgpCell}<td style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:${diffColor}">${diff}</td></tr>`;
+    return `<tr class="${isBase?'base-row':''}"><td><div style="font-weight:600;font-size:14px">${escapeHTML(l.model)}${topBadge}</div><div style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">${l.brand} · ${l.year||''}</div>${detail}</td><td>${badge}</td><td><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;min-width:80px"><div style="height:100%;width:${pct.toFixed(1)}%;background:${vc};border-radius:2px"></div></div><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;min-width:52px;text-align:right">${fmt(score)}</span></div></td>${tgpCell}<td style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:${diffColor}">${diff}</td></tr>`;
   }).join('');
 }
 
@@ -3552,11 +3591,35 @@ const CATEGORY_TILES=[
   {icon:'💻',name:'PCMark 10',id:'pcmark'},
   {icon:'⚙️',name:'Spec Filter',id:'spec-filter'},
 ];
+function renderHomeSearch(){
+  const q=document.getElementById('home-search').value.trim().toLowerCase();
+  const el=document.getElementById('home-results');
+  if(!q){el.innerHTML='';return;}
+  const results=D.filter(l=>[l.brand,l.model,l.spec,l.series].some(v=>v&&v.toLowerCase().includes(q)));
+  el.innerHTML=`<p class="home-caption">พบ ${results.length} รุ่น${results.length>8?' · แสดง 8 รุ่นแรก โปรดเพิ่มคำค้นเพื่อเจาะจงรุ่น':''}</p>`+results.slice(0,8).map(l=>homeRow(l)).join('');
+}
+function homeRow(l,score=''){
+  const i=D.indexOf(l),selected=compareSet.has(getKey(l));
+  return `<div class="home-row"><div><strong>${escapeHTML(l.model)}</strong><small>${escapeHTML(l.brand+' · '+l.spec+' · '+l.year)}</small>${score}</div><div class="home-actions"><button class="brand-btn" onclick="viewLaptop(${i})">ดูคะแนน</button><button class="brand-btn ${selected?'active':''}" aria-pressed="${selected}" onclick="toggleCompare(getKey(D[${i}]))">${selected?'นำออก':'เพิ่ม Compare'}</button></div></div>`;
+}
+function viewLaptop(index){
+  const l=D[index];
+  clearFilters();
+  activeSearch=l.model+' '+l.spec;
+  document.getElementById('global-search').value=activeSearch;
+  renderAll();goTo('tbl');
+}
+function renderHomeRanking(){
+  const key=document.getElementById('home-metric').value;
+  const rows=D.filter(l=>Number.isFinite(l[key])).sort((a,b)=>b[key]-a[key]).slice(0,5);
+  const max=rows.length?rows[0][key]:0;
+  document.getElementById('home-ranking').innerHTML=rows.map(l=>homeRow(l,`<div class="home-score">${fmt(l[key],key==='battery'?2:0)}${key==='battery'?' ชั่วโมง':''}</div><div class="home-rank-bar"><span style="width:${max>0?l[key]/max*100:0}%"></span></div>`)).join('')||'<p>ยังไม่มีผลทดสอบในหมวดนี้</p>';
+}
 function renderTiles(){
   const el=document.getElementById('landing-tiles');
   if(!el) return;
   el.innerHTML=CATEGORY_TILES.map(t=>
-    `<div class="landing-tile" onclick="goTo('${t.id}')"><div class="landing-tile-icon">${t.icon}</div><div class="landing-tile-name">${t.name}</div></div>`
+    `<button class="landing-tile" onclick="goTo('${t.id}')"><span class="landing-tile-name">${t.name}</span></button>`
   ).join('');
 }
 
@@ -3612,7 +3675,8 @@ function renderPodium(){
   el.innerHTML=order.map((l,i)=>{
     const cls=classes[i],rank=ranks[i];
     const crown=rank===1?'<div class="lp-crown">👑</div>':'';
-    return `<div class="lp-col ${cls}">${crown}<div class="lp-rank">${rank}</div><div class="lp-name">${l.model}</div><div class="lp-meta">${l.brand} · ${l.weightedScore.toFixed(1)} pts</div><div class="lp-bar"></div></div>`;
+    const coverage=[l.timeSpy,l.cbR23M,l.battery,l.pcmark,l.cpuLoad!=null&&l.gpuLoad!=null?1:null].filter(v=>v!=null).length;
+    return `<div class="lp-col ${cls}">${crown}<div class="lp-rank">${rank}</div><div class="lp-name">${l.model}</div><div class="lp-meta">${l.brand} · ${l.weightedScore.toFixed(1)} pts<br>มีข้อมูล ${coverage}/5 หมวด</div><div class="lp-bar"></div></div>`;
   }).join('');
 }
 // ─────────────────────────────────────────────────────────────
@@ -3634,6 +3698,7 @@ function setupPodiumScrollAnim(){
   obs.observe(podiumEl);
 }
 renderTiles();
+renderHomeRanking();
 renderPodium();
 setupPodiumScrollAnim();
 routeFromHash();
