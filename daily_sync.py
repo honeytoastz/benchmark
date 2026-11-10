@@ -80,37 +80,8 @@ def has_changed(csv_text):
 
 
 def parse_csv_to_entries(csv_text):
-    reader = csv.reader(io.StringIO(csv_text))
-    rows = list(reader)
-    entries = []
-    last_brand, last_series = "", ""
-
-    for row in rows[3:]:  # ข้าม 3 แถว header
-        if len(row) < 6:
-            continue
-        model = row[COL_MAP["model"]].strip() if len(row) > COL_MAP["model"] else ""
-        if not model:
-            continue
-
-        brand = row[COL_MAP["brand"]].strip() or last_brand
-        series = row[COL_MAP["series"]].strip() or last_series
-        last_brand, last_series = brand, series
-
-        entry = {"brand": brand, "series": series, "model": model}
-
-        spec_idx = COL_MAP["spec"]
-        entry["spec"] = row[spec_idx].strip() if len(row) > spec_idx else ""
-
-        year_idx = COL_MAP["year"]
-        year_val = row[year_idx].strip() if len(row) > year_idx else ""
-        entry["year"] = int(year_val) if year_val.isdigit() else None
-
-        for field in NUMERIC_FIELDS:
-            idx = COL_MAP[field]
-            entry[field] = parse_num(row[idx]) if len(row) > idx else None
-
-        entries.append(entry)
-
+    from benchmark_csv import parse_benchmark_csv
+    entries, _, _ = parse_benchmark_csv(csv_text)
     return entries
 
 

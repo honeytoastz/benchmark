@@ -1,0 +1,118 @@
+{
+  "source": "benchmark-source.csv",
+  "sha256": "0c1dbc8239872defd56ba8526214e1f06e9ea47ec9d8025b1ba9e25879f2308f",
+  "configurations": 72,
+  "columns": {
+    "timeSpy": 5,
+    "tsGfx": 6,
+    "tsExtreme": 7,
+    "tsExtremeGfx": 8,
+    "fsExt": 9,
+    "fsExtGfx": 10,
+    "fsExtPhys": 11,
+    "fsUltra": 12,
+    "fsUltraGfx": 13,
+    "fsUltraPhys": 14,
+    "steelNomad": 15,
+    "cbR23S": 17,
+    "cbR23M": 18,
+    "cbR24S": 19,
+    "cbR24M": 20,
+    "cbR26S": 21,
+    "cbR26ST": 22,
+    "cbR26MT": 23,
+    "cbR26GPU": 24,
+    "pcmark": 29,
+    "pcEss": 30,
+    "pcProd": 31,
+    "pcCC": 32,
+    "pcGaming": 33,
+    "cpuIdle": 35,
+    "cpuLoad": 36,
+    "gpuIdle": 37,
+    "gpuLoad": 38,
+    "battery": 26,
+    "standby": 27
+  },
+  "issues": [
+    {
+      "row": 85,
+      "model": "HyperX Omen 15",
+      "field": "cpuLoad",
+      "value": "73 / 85"
+    }
+  ],
+  "numericValues": 1683,
+  "blankValues": 476,
+  "photoCoverage": {
+    "mappedConfigurations": 60,
+    "unmappedConfigurations": 12,
+    "unmappedModels": [
+      {
+        "brand": "ASUS",
+        "model": "ROG Strix Scar 18",
+        "year": 2026
+      },
+      {
+        "brand": "ASUS",
+        "model": "ROG Strix G16",
+        "year": 2026
+      },
+      {
+        "brand": "ASUS",
+        "model": "ROG Strix G18",
+        "year": 2026
+      },
+      {
+        "brand": "ASUS",
+        "model": "TUF A16",
+        "year": 2026
+      },
+      {
+        "brand": "Acer",
+        "model": "Helios Neo 16S AI",
+        "year": 2026
+      },
+      {
+        "brand": "Lenovo",
+        "model": "Legion Pro 5 Gen 10",
+        "year": 2026
+      },
+      {
+        "brand": "Lenovo",
+        "model": "Legion 7a Gen 11",
+        "year": 2026
+      },
+      {
+        "brand": "Lenovo",
+        "model": "Legion 5i Gen 11",
+        "year": 2026
+      },
+      {
+        "brand": "Lenovo",
+        "model": "LOQ 17 Gen 10",
+        "year": 2025
+      },
+      {
+        "brand": "Lenovo",
+        "model": "LOQ 15 Gen 11",
+        "year": 2026
+      },
+      {
+        "brand": "Gigabyte",
+        "model": "Aorus Master 16",
+        "year": 2026
+      },
+      {
+        "brand": "Gigabyte",
+        "model": "Gigabyte Eagle",
+        "year": 2026
+      }
+    ]
+  },
+  "verification": {
+    "csvCellComparison": "passed",
+    "uiDomTests": "passed",
+    "actualBrowserRendering": "not yet checked"
+  }
+}
